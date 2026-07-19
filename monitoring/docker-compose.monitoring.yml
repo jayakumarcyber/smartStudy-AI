@@ -1,0 +1,61 @@
+version: "3.8"
+
+services:
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: smartstudy-prometheus
+    restart: unless-stopped
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    ports:
+      - "9090:9090"
+    networks:
+      - smartstudy-network
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: smartstudy-grafana
+    restart: unless-stopped
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_INSTALL_PLUGINS=
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana-dashboard.json:/etc/grafana/provisioning/dashboards/dashboard.json
+    ports:
+      - "3001:3000"
+    depends_on:
+      - prometheus
+    networks:
+      - smartstudy-network
+
+  postgres-exporter:
+    image: prometheuscommunity/postgres-exporter:latest
+    container_name: smartstudy-postgres-exporter
+    restart: unless-stopped
+    environment:
+      DATA_SOURCE_NAME: "postgresql://postgres:postgres@postgres:5432/smartstudy_ai?sslmode=disable"
+    ports:
+      - "9187:9187"
+    networks:
+      - smartstudy-network
+
+  redis-exporter:
+    image: oliver006/redis_exporter:latest
+    container_name: smartstudy-redis-exporter
+    restart: unless-stopped
+    environment:
+      REDIS_ADDR: "redis://redis:6379"
+    ports:
+      - "9121:9121"
+    networks:
+      - smartstudy-network
+
+volumes:
+  prometheus-data:
+  grafana-data:
+
+networks:
+  smartstudy-network:
+    external: true
