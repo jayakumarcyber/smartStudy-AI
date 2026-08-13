@@ -8,7 +8,12 @@ import boto3
 from botocore.config import Config
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "backend"))
-from app.core.config import settings
+try:
+    # pyrefly: ignore [missing-import]
+    from app.core.config import settings  # type: ignore # pyrefly: ignore [missing-import] # pyright: ignore [reportMissingImports]
+except (ImportError, ModuleNotFoundError):
+    # pyrefly: ignore [missing-import]
+    from backend.app.core.config import settings  # type: ignore # pyrefly: ignore [missing-import] # pyright: ignore [reportMissingImports]
 
 
 class StorageBackend(ABC):

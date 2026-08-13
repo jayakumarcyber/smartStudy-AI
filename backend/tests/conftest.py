@@ -1,41 +1,30 @@
 from __future__ import annotations
 
-import asyncio
-from typing import AsyncGenerator, Generator
+from collections.abc import AsyncGenerator
 
-import pytest
 import pytest_asyncio
 from httpx import ASGITransport, AsyncClient
-from sqlalchemy.ext.asyncio import (
-    AsyncSession,
-    async_sessionmaker,
-    create_async_engine,
-)
+from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.database import Base, get_session
+from app.core.database import (
+    Base,
+    get_session,
+    test_async_session_factory,
+    test_engine,
+)
+import app.models
+
 from app.main import create_app
-
-TEST_DATABASE_URL = "sqlite+aiosqlite:///./test.db"
-
-engine = create_async_engine(TEST_DATABASE_URL, echo=False)
-test_async_session_factory = async_sessionmaker(
-    engine, class_=AsyncSession, expire_on_commit=False
-)
-
-
-@pytest.fixture(scope="session")
-def event_loop() -> Generator[asyncio.AbstractEventLoop, None, None]:
-    loop = asyncio.new_event_loop()
-    yield loop
-    loop.close()
+from app.middleware.rate_limit import rate_limiter
 
 
 @pytest_asyncio.fixture(autouse=True)
 async def setup_database():
-    async with engine.begin() as conn:
+    rate_limiter.clear()
+    async with test_engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
     yield
-    async with engine.begin() as conn:
+    async with test_engine.begin() as conn:
         await conn.run_sync(Base.metadata.drop_all)
 
 

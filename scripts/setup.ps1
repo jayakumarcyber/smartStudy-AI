@@ -62,7 +62,7 @@ if ($Dev) {
     $backendJob = Start-Job -ScriptBlock {
         Set-Location -LiteralPath "backend"
         .\venv\Scripts\Activate.ps1
-        uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+        uvicorn app.main:app --reload --host 0.0.0.0 --port 8001
     }
 
     Write-Step "Starting frontend..."
@@ -73,8 +73,8 @@ if ($Dev) {
 
     Write-Step "Development servers starting..."
     Write-Host "Frontend: http://localhost:3000" -ForegroundColor Green
-    Write-Host "Backend:  http://localhost:8000" -ForegroundColor Green
-    Write-Host "Docs:     http://localhost:8000/docs" -ForegroundColor Green
+    Write-Host "Backend:  http://localhost:8001" -ForegroundColor Green
+    Write-Host "Docs:     http://localhost:8001/docs" -ForegroundColor Green
 
     $backendJob | Wait-Job
     $frontendJob | Wait-Job

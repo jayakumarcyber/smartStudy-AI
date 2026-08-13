@@ -1,0 +1,11 @@
+# Pyrefly configuration for the backend package
+# The __pyrefly_virtual__/inmemory/* files are code fragments extracted by
+# Pyrefly for internal analysis. They are always indented snippets without
+# surrounding context, so they produce spurious parse/name errors. Exclude them.
+[project]
+exclude = [
+    "**/__pyrefly_virtual__/**",
+    "**/venv/**",
+    "**/.venv/**",
+    "**/__pycache__/**",
+]

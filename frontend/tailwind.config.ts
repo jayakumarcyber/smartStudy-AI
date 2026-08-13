@@ -16,52 +16,47 @@ const config: Config = {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ["var(--font-plus-jakarta)", "sans-serif"],
+        heading: ["var(--font-space-grotesk)", "sans-serif"],
+        space: ["var(--font-space-grotesk)", "sans-serif"],
+        jakarta: ["var(--font-plus-jakarta)", "sans-serif"],
+      },
       colors: {
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
-        primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
+        border: "rgba(255, 255, 255, 0.08)",
+        input: "rgba(255, 255, 255, 0.1)",
+        ring: "#00FF95",
+        background: "#050608",
+        foreground: "#F7F8FA",
+        glow: {
+          primary: "#00FF95",
+          secondary: "#36FFC8",
+          cyan: "#00F0FF",
+          purple: "#7B5CFF",
         },
-        secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
+        purpleCTA: {
+          DEFAULT: "#7B5CFF",
+          hover: "#6A49FF",
+          glow: "rgba(123, 92, 255, 0.4)",
         },
-        destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
-        },
-        muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
-        },
-        accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
-        },
-        popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
-        },
-        card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
-        },
-        sidebar: {
-          DEFAULT: "hsl(var(--sidebar-background))",
-          foreground: "hsl(var(--sidebar-foreground))",
-          border: "hsl(var(--sidebar-border))",
-          accent: "hsl(var(--sidebar-accent))",
-          "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
-        },
+        spaceDark: "#050608",
+        glassBg: "rgba(10, 15, 24, 0.55)",
+        glassBorder: "rgba(255, 255, 255, 0.08)",
       },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+        xl: "1.25rem",
+        "2xl": "1.5rem",
+        "3xl": "1.85rem",
+        "4xl": "2.25rem",
+      },
+      boxShadow: {
+        glowEmerald: "0 0 40px -10px rgba(0, 255, 149, 0.35)",
+        glowCyan: "0 0 40px -10px rgba(0, 240, 255, 0.35)",
+        glowPurple: "0 0 40px -10px rgba(123, 92, 255, 0.45)",
+        glass: "0 20px 50px -10px rgba(0, 0, 0, 0.8)",
       },
       keyframes: {
         "accordion-down": {
@@ -72,20 +67,30 @@ const config: Config = {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
-        "fade-in": {
-          from: { opacity: "0" },
-          to: { opacity: "1" },
+        "light-sweep": {
+          "0%": { transform: "translateX(-100%)" },
+          "100%": { transform: "translateX(200%)" },
         },
-        "fade-up": {
-          from: { opacity: "0", transform: "translateY(10px)" },
-          to: { opacity: "1", transform: "translateY(0)" },
+        pulseGlow: {
+          "0%, 100%": { opacity: "0.4", transform: "scale(1)" },
+          "50%": { opacity: "0.8", transform: "scale(1.08)" },
+        },
+        floatSlow: {
+          "0%, 100%": { transform: "translateY(0px) rotate(0deg)" },
+          "50%": { transform: "translateY(-14px) rotate(2deg)" },
+        },
+        spinSlow: {
+          "0%": { transform: "rotate(0deg)" },
+          "100%": { transform: "rotate(360deg)" },
         },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        "fade-in": "fade-in 0.3s ease-out",
-        "fade-up": "fade-up 0.4s ease-out",
+        "light-sweep": "light-sweep 3s ease-in-out infinite",
+        pulseGlow: "pulseGlow 6s ease-in-out infinite",
+        floatSlow: "floatSlow 8s ease-in-out infinite",
+        spinSlow: "spinSlow 30s linear infinite",
       },
     },
   },

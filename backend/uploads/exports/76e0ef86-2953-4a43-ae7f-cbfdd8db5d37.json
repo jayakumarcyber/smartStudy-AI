@@ -1,0 +1,29 @@
+{
+  "root": {
+    "label": "Photosynthesis",
+    "children": [
+      {
+        "label": "Process",
+        "children": [
+          {
+            "label": "Formula"
+          },
+          {
+            "label": "Chlorophyll"
+          }
+        ]
+      },
+      {
+        "label": "Components",
+        "children": [
+          {
+            "label": "Carbon Dioxide"
+          },
+          {
+            "label": "Water"
+          }
+        ]
+      }
+    ]
+  }
+}

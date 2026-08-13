@@ -1,0 +1,121 @@
+{
+  "root": {
+    "label": "Cyber Security",
+    "children": [
+      {
+        "label": "Threats",
+        "children": [
+          {
+            "label": "Phishing",
+            "children": []
+          },
+          {
+            "label": "Malware",
+            "children": [
+              {
+                "label": "Virus",
+                "children": []
+              },
+              {
+                "label": "Worm",
+                "children": []
+              },
+              {
+                "label": "Trojan",
+                "children": []
+              },
+              {
+                "label": "Spyware",
+                "children": []
+              },
+              {
+                "label": "Adware",
+                "children": []
+              },
+              {
+                "label": "Rootkit",
+                "children": []
+              }
+            ]
+          },
+          {
+            "label": "Ransomware",
+            "children": []
+          },
+          {
+            "label": "Social Engineering",
+            "children": [
+              {
+                "label": "Pretexting",
+                "children": []
+              },
+              {
+                "label": "Baiting",
+                "children": []
+              },
+              {
+                "label": "Tailgating",
+                "children": []
+              },
+              {
+                "label": "Shoulder Surfing",
+                "children": []
+              }
+            ]
+          },
+          {
+            "label": "DDoS Attack",
+            "children": []
+          }
+        ]
+      },
+      {
+        "label": "Password Security",
+        "children": [
+          {
+            "label": "Best Practices",
+            "children": []
+          },
+          {
+            "label": "Password Creation",
+            "children": []
+          },
+          {
+            "label": "Password Managers",
+            "children": [
+              {
+                "label": "Bitwarden",
+                "children": []
+              },
+              {
+                "label": "1Password",
+                "children": []
+              },
+              {
+                "label": "KeePass",
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Multi-Factor Authentication (MFA)",
+        "children": [
+          {
+            "label": "Methods",
+            "children": []
+          },
+          {
+            "label": "Authenticator App",
+            "children": []
+          },
+          {
+            "label": "Fingerprint",
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+}

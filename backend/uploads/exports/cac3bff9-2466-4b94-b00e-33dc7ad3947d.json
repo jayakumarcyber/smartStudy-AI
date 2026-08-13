@@ -1,0 +1,134 @@
+{
+  "root": {
+    "label": "Cyber Security",
+    "children": [
+      {
+        "label": "Threats and Attacks",
+        "children": [
+          {
+            "label": "Phishing",
+            "children": []
+          },
+          {
+            "label": "Malware",
+            "children": [
+              {
+                "label": "Virus"
+              },
+              {
+                "label": "Worm"
+              },
+              {
+                "label": "Trojan"
+              }
+            ]
+          },
+          {
+            "label": "Ransomware",
+            "children": []
+          },
+          {
+            "label": "Social Engineering",
+            "children": [
+              {
+                "label": "Pretexting"
+              },
+              {
+                "label": "Baiting"
+              },
+              {
+                "label": "Tailgating"
+              },
+              {
+                "label": "Shoulder Surfing"
+              }
+            ]
+          },
+          {
+            "label": "DDoS Attack",
+            "children": []
+          },
+          {
+            "label": "Password Attack",
+            "children": [
+              {
+                "label": "Brute Force"
+              },
+              {
+                "label": "Dictionary Attack"
+              },
+              {
+                "label": "Credential Stuffing"
+              },
+              {
+                "label": "Password Spraying"
+              }
+            ]
+          },
+          {
+            "label": "Identity Theft",
+            "children": []
+          }
+        ]
+      },
+      {
+        "label": "Password Security",
+        "children": [
+          {
+            "label": "Best Practices",
+            "children": [
+              {
+                "label": "Use Password Managers"
+              },
+              {
+                "label": "Change Passwords Regularly"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Authentication and Authorization",
+        "children": [
+          {
+            "label": "Multi-Factor Authentication (MFA)",
+            "children": []
+          },
+          {
+            "label": "Two-Factor Authentication",
+            "children": [
+              {
+                "label": "Authenticator App"
+              },
+              {
+                "label": "Face ID"
+              },
+              {
+                "label": "Security Key"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Email Security",
+        "children": [
+          {
+            "label": "Best Practices",
+            "children": [
+              {
+                "label": "Check Sender Email"
+              },
+              {
+                "label": "Check Domain Name"
+              },
+              {
+                "label": "Check Grammar Mistakes"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

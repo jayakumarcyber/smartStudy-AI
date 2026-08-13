@@ -1,0 +1,46 @@
+{
+  "root": {
+    "label": "SmartStudy AI",
+    "children": [
+      {
+        "label": "Local LLM",
+        "children": [
+          {
+            "label": "Ollama 3.2"
+          },
+          {
+            "label": "RAG Pipeline"
+          }
+        ]
+      },
+      {
+        "label": "Learning Features",
+        "children": [
+          {
+            "label": "Summaries"
+          },
+          {
+            "label": "Quizzes & Flashcards"
+          },
+          {
+            "label": "Auto-Answering Questions"
+          }
+        ]
+      },
+      {
+        "label": "Platform Capabilities",
+        "children": [
+          {
+            "label": "Offline Access"
+          },
+          {
+            "label": "Fast Response Times"
+          },
+          {
+            "label": "Secure Data Storage"
+          }
+        ]
+      }
+    ]
+  }
+}

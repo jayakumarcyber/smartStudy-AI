@@ -1,0 +1,114 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: smartstudy
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: smartstudy-config
+  namespace: smartstudy
+data:
+  APP_ENV: "production"
+  DEBUG: "false"
+  CORS_ORIGINS: '["https://app.smartstudy.example.com"]'
+  LOG_LEVEL: "INFO"
+  RATE_LIMIT_PER_MINUTE: "120"
+  RATE_LIMIT_AUTH_PER_MINUTE: "10"
+  APP_NAME: "SmartStudy AI"
+  APP_VERSION: "1.0.0"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: smartstudy-secrets
+  namespace: smartstudy
+type: Opaque
+stringData:
+  database-url: "postgresql+asyncpg://postgres:${POSTGRES_PASSWORD}@smartstudy-postgres:5432/smartstudy_ai"
+  database-sync-url: "postgresql://postgres:${POSTGRES_PASSWORD}@smartstudy-postgres:5432/smartstudy_ai"
+  redis-url: "redis://:${REDIS_PASSWORD}@smartstudy-redis:6379/0"
+  secret-key: "${SECRET_KEY}"
+  jwt-secret: "${JWT_SECRET_KEY}"
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: smartstudy-storage-pvc
+  namespace: smartstudy
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: smartstudy-ingress
+  namespace: smartstudy
+  annotations:
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/proxy-body-size: "100m"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "120"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "120"
+    nginx.ingress.kubernetes.io/limit-rps: "100"
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - app.smartstudy.example.com
+      secretName: smartstudy-tls
+  rules:
+    - host: app.smartstudy.example.com
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: smartstudy-backend
+                port:
+                  number: 8000
+          - path: /docs
+            pathType: Prefix
+            backend:
+              service:
+                name: smartstudy-backend
+                port:
+                  number: 8000
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: smartstudy-frontend
+                port:
+                  number: 3000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: smartstudy-postgres
+  namespace: smartstudy
+spec:
+  selector:
+    app: smartstudy-postgres
+  ports:
+    - port: 5432
+      targetPort: 5432
+  clusterIP: None
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: smartstudy-redis
+  namespace: smartstudy
+spec:
+  selector:
+    app: smartstudy-redis
+  ports:
+    - port: 6379
+      targetPort: 6379
+  clusterIP: None

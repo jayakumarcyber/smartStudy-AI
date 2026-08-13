@@ -62,6 +62,22 @@ export const authService = {
     return response.data;
   },
 
+  async verifyEmail(token: string): Promise<void> {
+    await apiClient.post(`${AUTH_PREFIX}/verify-email`, { token });
+  },
+
+  async resendVerification(): Promise<void> {
+    await apiClient.post(`${AUTH_PREFIX}/resend-verification`);
+  },
+
+  async forgotPassword(email: string): Promise<void> {
+    await apiClient.post(`${AUTH_PREFIX}/forgot-password`, { email });
+  },
+
+  async resetPassword(token: string, newPassword: string): Promise<void> {
+    await apiClient.post(`${AUTH_PREFIX}/reset-password`, { token, new_password: newPassword });
+  },
+
   async deleteAccount(): Promise<void> {
     await apiClient.delete(`${USERS_PREFIX}/me`);
   },

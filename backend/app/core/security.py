@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import secrets
 from datetime import datetime, timedelta, timezone
 from typing import Any, Optional
 
@@ -16,7 +17,14 @@ def hash_password(password: str) -> str:
 
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    return pwd_context.verify(plain_password, hashed_password)
+    try:
+        return pwd_context.verify(plain_password, hashed_password)
+    except Exception as e:
+        import traceback
+        print(f"[SECURITY ERROR] Password verification exception [{type(e).__name__}]: {e}", flush=True)
+        traceback.print_exc()
+        return False
+
 
 
 def create_access_token(
@@ -27,7 +35,12 @@ def create_access_token(
     expire = datetime.now(timezone.utc) + (
         expires_delta or timedelta(minutes=settings.jwt_access_token_expire_minutes)
     )
-    claims = {"sub": str(subject), "exp": expire, "type": "access"}
+    claims = {
+        "sub": str(subject),
+        "exp": expire,
+        "type": "access",
+        "jti": secrets.token_urlsafe(16),
+    }
     if extra_claims:
         claims.update(extra_claims)
     return jwt.encode(claims, settings.jwt_secret_key, algorithm=settings.jwt_algorithm)
@@ -40,7 +53,12 @@ def create_refresh_token(
     expire = datetime.now(timezone.utc) + (
         expires_delta or timedelta(days=settings.jwt_refresh_token_expire_days)
     )
-    claims = {"sub": str(subject), "exp": expire, "type": "refresh"}
+    claims = {
+        "sub": str(subject),
+        "exp": expire,
+        "type": "refresh",
+        "jti": secrets.token_urlsafe(16),
+    }
     return jwt.encode(claims, settings.jwt_secret_key, algorithm=settings.jwt_algorithm)
 
 

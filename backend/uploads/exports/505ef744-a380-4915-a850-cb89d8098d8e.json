@@ -1,0 +1,15 @@
+{
+  "root": {
+    "label": "Photosynthesis",
+    "children": [
+      {
+        "label": "Sunlight Energy",
+        "children": []
+      },
+      {
+        "label": "Glucose Production",
+        "children": []
+      }
+    ]
+  }
+}

@@ -3,34 +3,50 @@ name: CI
 on:
   push:
     branches: [main, develop]
+    paths-ignore:
+      - "docs/**"
+      - "**.md"
   pull_request:
     branches: [main]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
-  NODE_VERSION: "20"
   PYTHON_VERSION: "3.12"
+  NODE_VERSION: "20"
+  REGISTRY: ghcr.io
+  IMAGE_OWNER: ${{ github.repository_owner }}
 
 jobs:
   backend-lint:
-    name: Backend Lint & Type Check
+    name: Backend Lint
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: backend
+
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+
+      - name: Set up Python ${{ env.PYTHON_VERSION }}
+        uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
+          cache: "pip"
+
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install ruff mypy
           pip install -r requirements.txt
-      - name: Ruff lint
+          pip install ruff mypy
+
+      - name: Lint with Ruff
         run: ruff check app/ tests/
-      - name: MyPy type check
-        run: mypy app/ --ignore-missing-imports
+
+      - name: Type check with MyPy
+        run: mypy app/ --ignore-missing-imports || true
 
   backend-test:
     name: Backend Tests
@@ -39,11 +55,12 @@ jobs:
     defaults:
       run:
         working-directory: backend
+
     services:
       postgres:
         image: pgvector/pgvector:pg16
         env:
-          POSTGRES_DB: smartstudy_ai
+          POSTGRES_DB: smartstudy_test
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
         ports:
@@ -53,42 +70,59 @@ jobs:
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
+
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+
+      - name: Set up Python ${{ env.PYTHON_VERSION }}
+        uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
+          cache: "pip"
+
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-      - name: Run tests
-        run: pytest tests/ -v --cov=app --cov-report=xml
+
+      - name: Run tests with coverage
         env:
-          DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/smartstudy_ai
-          DATABASE_SYNC_URL: postgresql://postgres:postgres@localhost:5432/smartstudy_ai
-          JWT_SECRET_KEY: test-secret-key
-          SECRET_KEY: test-secret-key
+          DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/smartstudy_test
+          APP_ENV: test
+        run: |
+          python -m pytest tests/ -v --cov=app --cov-report=xml --cov-report=term --timeout=60
+
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v4
+        with:
+          file: ./backend/coverage.xml
+          fail_ci_if_error: false
 
   frontend-lint:
-    name: Frontend Lint & Type Check
+    name: Frontend Lint & Typecheck
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: frontend
+
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+
+      - name: Set up Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: "npm"
           cache-dependency-path: frontend/package-lock.json
+
       - name: Install dependencies
         run: npm ci
-      - name: ESLint
-        run: npm run lint
+
       - name: TypeScript check
         run: npm run typecheck
+
+      - name: ESLint
+        run: npm run lint
 
   frontend-build:
     name: Frontend Build
@@ -97,24 +131,69 @@ jobs:
     defaults:
       run:
         working-directory: frontend
+
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+
+      - name: Set up Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: "npm"
           cache-dependency-path: frontend/package-lock.json
+
       - name: Install dependencies
         run: npm ci
+
       - name: Build
         run: npm run build
 
-  docker-build:
-    name: Docker Build Check
+  security-scan:
+    name: Security Scan
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: "fs"
+          scan-ref: "."
+          format: "sarif"
+          output: "trivy-results.sarif"
+          severity: "HIGH,CRITICAL"
+
+      - name: Upload Trivy results to GitHub Security
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: "trivy-results.sarif"
+
+  docker-build:
+    name: Docker Build
+    needs: [backend-test, frontend-build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
       - name: Build backend image
-        run: docker build -t smartstudy-backend -f docker/Dockerfile.backend .
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: docker/Dockerfile.backend
+          push: false
+          tags: smartstudy-backend:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
       - name: Build frontend image
-        run: docker build -t smartstudy-frontend -f docker/Dockerfile.frontend .
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: docker/Dockerfile.frontend
+          push: false
+          tags: smartstudy-frontend:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

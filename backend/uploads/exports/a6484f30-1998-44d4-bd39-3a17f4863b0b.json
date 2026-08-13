@@ -1,0 +1,29 @@
+{
+  "root": {
+    "label": "Photosynthesis",
+    "children": [
+      {
+        "label": "Process Overview",
+        "children": [
+          {
+            "label": "Ingredients"
+          },
+          {
+            "label": "Reaction Products"
+          }
+        ]
+      },
+      {
+        "label": "Chlorophyll Role",
+        "children": [
+          {
+            "label": "Solar Absorption"
+          },
+          {
+            "label": "Mechanism"
+          }
+        ]
+      }
+    ]
+  }
+}

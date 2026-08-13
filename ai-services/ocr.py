@@ -10,6 +10,7 @@ from pdf2image import convert_from_path
 from PIL import Image
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "backend"))
+# pyrefly: ignore [missing-import]
 from app.core.config import settings
 
 

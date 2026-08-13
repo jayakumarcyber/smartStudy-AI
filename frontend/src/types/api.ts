@@ -82,6 +82,62 @@ export interface GenerateVideoRequest {
   voice?: string;
 }
 
+export interface ForgotPasswordRequest {
+  email: string;
+}
+
+export interface ResetPasswordRequest {
+  token: string;
+  newPassword: string;
+}
+
+export interface VerifyEmailRequest {
+  token: string;
+}
+
+// Teacher & Admin types
+
+export interface CreateClassRequest {
+  name: string;
+  description?: string;
+  subject?: string;
+  code?: string;
+}
+
+export interface UpdateClassRequest {
+  name?: string;
+  description?: string;
+  subject?: string;
+  code?: string;
+}
+
+export interface InviteStudentRequest {
+  email: string;
+  classId: string;
+}
+
+export interface StudentProgress {
+  studentId: string;
+  studentName: string;
+  email: string;
+  totalNotes: number;
+  totalQuizzes: number;
+  avgQuizScore: number;
+  totalFlashcards: number;
+  lastActive: string;
+}
+
+export interface ClassAnalytics {
+  classId: string;
+  className: string;
+  studentCount: number;
+  avgQuizScore: number;
+  totalNotes: number;
+  totalQuizzes: number;
+  totalFlashcards: number;
+  completionRate: number;
+}
+
 export interface CreateStudyPlanRequest {
   title: string;
   description?: string;

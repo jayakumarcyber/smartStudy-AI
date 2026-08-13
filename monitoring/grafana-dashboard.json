@@ -1,73 +1,71 @@
 {
   "dashboard": {
-    "title": "SmartStudy AI - System Overview",
+    "title": "SmartStudy AI - Platform Overview",
+    "description": "Comprehensive monitoring dashboard for SmartStudy AI platform",
+    "tags": ["smartstudy", "production"],
     "timezone": "browser",
     "panels": [
       {
-        "title": "API Request Rate",
-        "type": "graph",
-        "datasource": "Prometheus",
-        "targets": [
-          {
-            "expr": "rate(http_requests_total[5m])",
-            "legendFormat": "{{method}} {{path}}"
-          }
-        ]
-      },
-      {
-        "title": "Response Latency (p95)",
-        "type": "graph",
-        "datasource": "Prometheus",
-        "targets": [
-          {
-            "expr": "histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le))",
-            "legendFormat": "p95"
-          }
-        ]
-      },
-      {
-        "title": "Active Users",
+        "title": "Backend Health",
         "type": "stat",
         "datasource": "Prometheus",
-        "targets": [
-          {
-            "expr": "sum(active_users)"
-          }
-        ]
+        "targets": [{"expr": "up{job='smartstudy-backend'}", "legendFormat": "Status"}],
+        "gridPos": {"h": 4, "w": 4, "x": 0, "y": 0}
       },
       {
-        "title": "Error Rate",
+        "title": "Request Rate (req/s)",
+        "type": "graph",
+        "datasource": "Prometheus",
+        "targets": [{"expr": "rate(http_requests_total[1m])", "legendFormat": "{{method}} {{path}}"}],
+        "gridPos": {"h": 8, "w": 8, "x": 0, "y": 4}
+      },
+      {
+        "title": "P95 Response Time (ms)",
+        "type": "graph",
+        "datasource": "Prometheus",
+        "targets": [{"expr": "histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m])) * 1000", "legendFormat": "P95"}],
+        "gridPos": {"h": 8, "w": 8, "x": 8, "y": 4}
+      },
+      {
+        "title": "Error Rate (5xx)",
+        "type": "graph",
+        "datasource": "Prometheus",
+        "targets": [{"expr": "rate(http_requests_total{status=~'5..'}[5m])", "legendFormat": "5xx errors"}],
+        "gridPos": {"h": 6, "w": 8, "x": 0, "y": 12}
+      },
+      {
+        "title": "CPU & Memory Usage",
         "type": "graph",
         "datasource": "Prometheus",
         "targets": [
-          {
-            "expr": "rate(http_requests_total{status=~\"5..\"}[5m])",
-            "legendFormat": "5xx errors"
-          }
-        ]
+          {"expr": "rate(process_cpu_seconds_total{job='smartstudy-backend'}[5m]) * 100", "legendFormat": "CPU %"},
+          {"expr": "process_resident_memory_bytes{job='smartstudy-backend'} / 1e6", "legendFormat": "Memory (MB)"}
+        ],
+        "gridPos": {"h": 8, "w": 8, "x": 0, "y": 18}
       },
       {
         "title": "Database Connections",
         "type": "graph",
         "datasource": "Prometheus",
-        "targets": [
-          {
-            "expr": "pg_stat_database_numbackends",
-            "legendFormat": "{{datname}}"
-          }
-        ]
+        "targets": [{"expr": "pg_stat_activity_count{datname='smartstudy_ai'}", "legendFormat": "Connections"}],
+        "gridPos": {"h": 6, "w": 8, "x": 8, "y": 18}
       },
       {
-        "title": "Redis Memory Usage",
-        "type": "gauge",
+        "title": "Active Users (last 15min)",
+        "type": "stat",
         "datasource": "Prometheus",
-        "targets": [
-          {
-            "expr": "redis_memory_used_bytes / redis_memory_max_bytes * 100"
-          },
-          "unit": "percent"
-        }
+        "targets": [{"expr": "sum(rate(http_requests_total[15m]))", "legendFormat": "Active Users"}],
+        "gridPos": {"h": 4, "w": 4, "x": 4, "y": 0}
+      },
+      {
+        "title": "API Endpoints Breakdown",
+        "type": "piechart",
+        "datasource": "Prometheus",
+        "targets": [{"expr": "topk(10, sum by(path) (rate(http_requests_total[5m])))", "legendFormat": "{{path}}"}],
+        "gridPos": {"h": 8, "w": 8, "x": 8, "y": 26}
       }
-    ]
+    ],
+    "links": [],
+    "version": 1
   }
 }

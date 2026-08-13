@@ -1,0 +1,21 @@
+{
+  "root": {
+    "label": "Artificial Intelligence",
+    "children": [
+      {
+        "label": "Education Enhancement",
+        "children": [
+          {
+            "label": "Personalized Tutoring"
+          },
+          {
+            "label": "Automated Quizzes"
+          }
+        ]
+      },
+      {
+        "label": "SmartStudy AI"
+      }
+    ]
+  }
+}

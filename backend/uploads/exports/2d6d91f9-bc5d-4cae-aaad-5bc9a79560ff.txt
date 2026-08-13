@@ -1,0 +1,4 @@
+# Video Script: Test Script
+
+## Narration:
+Artificial Intelligence (AI) is revolutionizing education by introducing autonomous learning agents that offer personalized tutoring, automatic quiz generation, and interactive flashcards. Join us to explore the next-generation study platform, SmartStudy AI.

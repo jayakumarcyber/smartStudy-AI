@@ -1,0 +1,26 @@
+{
+  "root": {
+    "label": "Active Recall",
+    "children": [
+      {
+        "label": "Neural Systems",
+        "children": [
+          {
+            "label": "Plasticity"
+          },
+          {
+            "label": "Vector Embeddings"
+          }
+        ]
+      },
+      {
+        "label": "SmartStudy AI",
+        "children": [
+          {
+            "label": "RAG Chunk Retrieval"
+          }
+        ]
+      }
+    ]
+  }
+}

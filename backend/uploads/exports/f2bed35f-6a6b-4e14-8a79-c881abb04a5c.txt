@@ -1,0 +1,4 @@
+# Video Script: AI-Powered-Learning-Assistant (1)
+
+## Narration:
+{'time': '00:00', 'text': 'Intro point...'}

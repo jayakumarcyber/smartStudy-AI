@@ -1,21 +1,53 @@
 global:
   scrape_interval: 15s
   evaluation_interval: 15s
+  scrape_timeout: 10s
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: []
+
+rule_files:
+  - "alerts.yml"
 
 scrape_configs:
   - job_name: "smartstudy-backend"
+    scrape_interval: 10s
+    metrics_path: /metrics
     static_configs:
       - targets: ["backend:8000"]
-    metrics_path: "/metrics"
+        labels:
+          service: "backend"
+          environment: "production"
 
-  - job_name: "postgres"
+  - job_name: "smartstudy-postgres"
+    scrape_interval: 15s
     static_configs:
       - targets: ["postgres-exporter:9187"]
+        labels:
+          service: "postgres"
+          environment: "production"
 
-  - job_name: "redis"
+  - job_name: "smartstudy-redis"
+    scrape_interval: 15s
     static_configs:
       - targets: ["redis-exporter:9121"]
+        labels:
+          service: "redis"
+          environment: "production"
 
-  - job_name: "node"
+  - job_name: "node-exporter"
+    scrape_interval: 30s
     static_configs:
       - targets: ["node-exporter:9100"]
+        labels:
+          service: "node"
+          environment: "production"
+
+  - job_name: "docker"
+    static_configs:
+      - targets: ["cadvisor:8080"]
+        labels:
+          service: "docker"
+          environment: "production"

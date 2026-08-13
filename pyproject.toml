@@ -1,0 +1,33 @@
+[tool.pyright]
+exclude = [
+    "**/__pyrefly_virtual__",
+    "**/node_modules",
+    "**/.next",
+    "**/dist",
+    "**/build",
+    "**/.venv",
+    "**/venv",
+    "**/__pycache__"
+]
+ignore = [
+    "**/__pyrefly_virtual__",
+    "**/node_modules",
+    "**/.next",
+    "**/dist",
+    "**/build",
+    "**/.venv",
+    "**/venv",
+    "**/__pycache__"
+]
+
+[tool.ruff]
+exclude = [
+    "__pyrefly_virtual__",
+    "node_modules",
+    ".next",
+    "dist",
+    "build",
+    ".venv",
+    "venv",
+    "__pycache__"
+]

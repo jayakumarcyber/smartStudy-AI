@@ -18,14 +18,19 @@ class GUID(TypeDecorator):
             return dialect.type_descriptor(UUID(as_uuid=True))
         return dialect.type_descriptor(CHAR(36))
 
-    def process_bind_param(self, value: Optional[uuid.UUID], dialect: Dialect) -> Optional[str]:
+    def process_bind_param(self, value: Optional[uuid.UUID | str], dialect: Dialect) -> Optional[str | uuid.UUID]:
         if value is None:
             return None
+        if dialect.name == "postgresql":
+            if isinstance(value, uuid.UUID):
+                return value
+            return uuid.UUID(str(value))
         return str(value)
 
-    def process_result_value(self, value: Optional[str], dialect: Dialect) -> Optional[uuid.UUID]:
+    def process_result_value(self, value: Optional[str | uuid.UUID], dialect: Dialect) -> Optional[uuid.UUID]:
         if value is None:
             return None
         if isinstance(value, uuid.UUID):
             return value
-        return uuid.UUID(value)
+        return uuid.UUID(str(value))
+

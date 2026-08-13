@@ -1,0 +1,257 @@
+🛡️ Cyber Security Awareness – Full Guide
+1. Cyber Security-na Enna?
+Cyber Security na computers, mobiles, networks, applications, cloud services, and data ah hackers, malware, unauthorized access, data theft, ransomware la irunthu protect panrathu.
+Goals (CIA Triad)
+🔒 Confidentiality – Authorized person mattum data access panna mudiyum.
+✅ Integrity – Data modify aagama protect panrathu.
+🌐 Availability – System eppovum users-ku available ah irukanum.
+2. Common Cyber Threats
+🎣 Phishing
+Fake email, SMS, WhatsApp message, website use panni password, OTP, bank details steal pannuvanga.
+Example:
+"Your bank account blocked. Click here."
+
+💀 Malware
+Malicious software.
+Types:
+Virus
+Worm
+Trojan
+Spyware
+Adware
+Rootkit
+Keylogger
+🔐 Ransomware
+Files encrypt pannitu money demand pannuvanga.
+Example:
+WannaCry
+LockBit
+🕵️ Social Engineering
+Hackers psychology use panni information edupanga.
+Examples:
+Pretexting
+Baiting
+Tailgating
+Shoulder Surfing
+💥 DDoS Attack
+Thousands of systems use panni website overload pannuvanga.
+🪝 Password Attack
+Brute Force
+Dictionary Attack
+Credential Stuffing
+Password Spraying
+👤 Identity Theft
+Personal details use panni fake account create pannuvanga.
+3. Password Security
+Good Password:
+Jk@2026#Cyber!Secure
+Should contain:
+Uppercase
+Lowercase
+Numbers
+Symbols
+12–16+ characters
+Avoid:
+123456
+password
+jay123
+Use Password Managers:
+Bitwarden
+1Password
+KeePass
+4. Multi-Factor Authentication (MFA)
+Password mattum pothathu.
+Extra verification:
+Authenticator App
+Fingerprint
+Face ID
+Security Key
+5. Email Security
+Check:
+✅ Sender Email
+✅ Domain Name
+✅ Grammar mistakes
+✅ Suspicious Links
+✅ Unexpected Attachments
+Never:
+Share OTP
+Share Password
+Download unknown files
+6. Safe Browsing
+Always check:
+https://
+Browser lock icon.
+Avoid:
+Pirated software
+Cracked games
+Fake movie download sites
+7. Mobile Security
+Install apps only from:
+Google Play Store
+Apple App Store
+Disable:
+Unknown Sources
+Permissions check:
+Camera
+Contacts
+Location
+Microphone
+Update regularly.
+8. Wi-Fi Security
+Avoid:
+Free Public Wi-Fi.
+If necessary:
+VPN use pannunga.
+Don't access banking apps.
+Home Wi-Fi:
+WPA2/WPA3
+Strong password
+Change default router password
+9. Social Media Safety
+Don't share:
+Aadhaar
+PAN
+Passport
+Boarding Pass
+Live Location
+Enable:
+2FA
+Private Account
+10. Data Backup
+Use:
+3-2-1 Rule
+3 Copies
+2 Different Media
+1 Offsite/Cloud Backup
+11. Software Updates
+Always update:
+Windows
+Android
+Browser
+Antivirus
+Apps
+Updates fix security vulnerabilities.
+12. Antivirus
+Examples:
+Microsoft Defender
+Bitdefender
+ESET
+Malwarebytes
+13. USB Safety
+Never plug unknown USB.
+Reason:
+Malware
+BadUSB attacks
+14. Cloud Security
+Don't upload sensitive files publicly.
+Enable:
+MFA
+Encryption
+Recovery email
+15. Secure Downloads
+Download only from official websites.
+Never trust:
+free-crack-download.exe
+16. Safe Online Shopping
+Check:
+HTTPS
+Trusted seller
+Reviews
+Avoid:
+Direct bank transfer to unknown sellers
+17. Banking Safety
+Never share:
+OTP
+CVV
+ATM PIN
+UPI PIN
+Banks never ask these details.
+18. QR Code Scam
+Remember:
+Scanning QR code usually can initiate a payment request or take you to a malicious site. Receiving money does not require entering your UPI PIN just because you scanned a code.
+19. Common Scam Calls
+Scammers say:
+KYC expired
+SIM blocked
+Electricity bill pending
+Customs parcel
+Police verification
+Stay calm. Verify through official channels.
+20. Insider Threat
+Employee itself:
+Data leak
+USB copy
+Password sharing
+21. Types of Hackers
+⚪ White Hat
+⚫ Black Hat
+🟤 Grey Hat
+22. Network Security
+Firewall
+IDS
+IPS
+VPN
+NAC
+23. Encryption
+Types:
+Symmetric:
+AES
+Asymmetric:
+RSA
+ECC
+Hashing:
+SHA-256
+SHA-3
+24. Web Security
+Common attacks:
+SQL Injection
+XSS
+CSRF
+File Upload Attack
+Command Injection
+Protection:
+Input Validation
+Parameterized Queries
+CSP
+Secure Coding
+25. OWASP Top Risks
+Broken Access Control
+Cryptographic Failures
+Injection
+Insecure Design
+Security Misconfiguration
+Vulnerable Components
+Authentication Failures
+Software & Data Integrity Failures
+Logging & Monitoring Failures
+SSRF
+26. Incident Response
+Detect
+Analyze
+Contain
+Eradicate
+Recover
+Lessons Learned
+27. Cyber Hygiene Checklist ✅
+Every day:
+✅ Strong passwords
+✅ MFA enabled
+✅ Software updated
+✅ Backup completed
+✅ Antivirus active
+✅ Avoid suspicious links
+✅ Lock screen
+✅ Verify sender before clicking
+✅ Use official apps only
+✅ Think before sharing data
+28. Best Practices
+✔ Never reuse passwords.
+✔ Lock laptop when leaving.
+✔ Verify URLs before login.
+✔ Encrypt sensitive files.
+✔ Don't trust unknown attachments.
+✔ Review app permissions regularly.
+✔ Monitor bank statements.
+✔ Use a password manager.
+✔ Backup important data.
+✔ Stay informed about new scams.

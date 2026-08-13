@@ -1,0 +1,15 @@
+# Pyrefly configuration
+# Exclude Pyrefly's own virtual in-memory analysis scratch files from being
+# reported as errors in the IDE Problems panel, since they are code fragments
+# extracted out of context and always produce false-positive parse/name errors.
+[project]
+exclude = [
+    "**/__pyrefly_virtual__/**",
+    "**/node_modules/**",
+    "**/.next/**",
+    "**/dist/**",
+    "**/build/**",
+    "**/.venv/**",
+    "**/venv/**",
+    "**/__pycache__/**",
+]

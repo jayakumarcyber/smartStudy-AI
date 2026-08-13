@@ -1,0 +1,20 @@
+{
+  "root": {
+    "label": "Photosynthesis",
+    "children": [
+      {
+        "label": "Process Overview",
+        "children": [
+          {
+            "label": "Sunny Day",
+            "children": []
+          },
+          {
+            "label": "Oxygen Released",
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+}

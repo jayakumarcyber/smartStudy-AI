@@ -4,21 +4,38 @@ import os
 import sys
 from typing import Any, Optional
 
-from langchain.chains import RetrievalQA
+# Ensure backend directory is in sys.path before app imports
+backend_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "backend"))
+if backend_path not in sys.path:
+    sys.path.insert(0, backend_path)
+
+try:
+    from app.core.config import settings  # type: ignore # pyrefly: ignore [missing-import]
+except (ImportError, ModuleNotFoundError):
+    from backend.app.core.config import settings  # type: ignore # pyrefly: ignore [missing-import]
+
+try:
+    from langchain.chains import RetrievalQA
+except (ImportError, ModuleNotFoundError):
+    from langchain_classic.chains import RetrievalQA
+
 from langchain_community.vectorstores import Chroma
 from langchain_core.documents import Document
 from langchain_core.embeddings import Embeddings
-from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "backend"))
-from app.core.config import settings
+try:
+    from langchain_openai import ChatOpenAI, OpenAIEmbeddings
+except (ImportError, ModuleNotFoundError):
+    from langchain_community.chat_models import ChatOpenAI
+    from langchain_community.embeddings import OpenAIEmbeddings
 
 
 class LangChainEmbeddings(Embeddings):
     def __init__(self):
+        api_key = settings.openai_api_key or "sk-mock-key-for-local-dev"
         self.client = OpenAIEmbeddings(
             model="text-embedding-3-small",
-            openai_api_key=settings.openai_api_key,
+            api_key=api_key,
         )
 
     def embed_documents(self, texts: list[str]) -> list[list[float]]:
@@ -30,11 +47,12 @@ class LangChainEmbeddings(Embeddings):
 
 class RAGService:
     def __init__(self):
+        api_key = settings.openai_api_key or "sk-mock-key-for-local-dev"
         self.embeddings = LangChainEmbeddings()
         self.llm = ChatOpenAI(
             model="gpt-4o-mini",
             temperature=0.3,
-            openai_api_key=settings.openai_api_key,
+            api_key=api_key,
         )
         self.vector_store: Optional[Chroma] = None
         self.collection_name = "smartstudy_docs"

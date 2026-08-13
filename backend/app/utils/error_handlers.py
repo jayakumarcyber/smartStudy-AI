@@ -8,18 +8,27 @@ from structlog import get_logger
 logger = get_logger()
 
 
+import traceback
+
 async def global_exception_handler(request: Request, exc: Exception) -> JSONResponse:
-    logger.exception(
-        "unhandled_exception",
-        path=request.url.path,
-        method=request.method,
-        error=str(exc),
-    )
+    tb_str = traceback.format_exc()
+    try:
+        traceback.print_exc()
+        logger.exception(
+            "unhandled_exception",
+            path=request.url.path,
+            method=request.method,
+            error=str(exc),
+        )
+    except Exception:
+        pass
+
+    detail_msg = f"Unhandled Exception [{type(exc).__name__}]: {str(exc)}\n{tb_str}"
     return JSONResponse(
         status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
         content={
             "error": "Internal Server Error",
-            "detail": "An unexpected error occurred. Please try again later.",
+            "detail": detail_msg,
             "status_code": 500,
         },
     )
@@ -60,7 +69,7 @@ async def validation_exception_handler(
     )
 
     return JSONResponse(
-        status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+        status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
         content={
             "error": "Validation Failed",
             "detail": "One or more fields failed validation",

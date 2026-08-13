@@ -1,0 +1,18 @@
+{
+  "root": {
+    "label": "Cognitive Psychology",
+    "children": [
+      {
+        "label": "Active Recall",
+        "children": [
+          {
+            "label": "Retrieval Practice"
+          },
+          {
+            "label": "Spaced Repetition"
+          }
+        ]
+      }
+    ]
+  }
+}

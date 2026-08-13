@@ -1,0 +1,18 @@
+{
+  "root": {
+    "label": "Plant Processes",
+    "children": [
+      {
+        "label": "Photosynthesis",
+        "children": [
+          {
+            "label": "Sunlight to Glucose"
+          },
+          {
+            "label": "Oxygen Release"
+          }
+        ]
+      }
+    ]
+  }
+}

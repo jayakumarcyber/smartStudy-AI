@@ -15,7 +15,8 @@ class UserRepository(BaseRepository[User]):
         super().__init__(User, session)
 
     async def get_by_email(self, email: str) -> Optional[User]:
-        stmt = select(User).where(User.email == email)
+        from sqlalchemy import func
+        stmt = select(User).where(func.lower(User.email) == email.lower().strip())
         result = await self.session.execute(stmt)
         return result.scalar_one_or_none()
 
@@ -25,10 +26,13 @@ class UserRepository(BaseRepository[User]):
         return result.scalar_one_or_none()
 
     async def email_exists(self, email: str) -> bool:
-        return await self.exists(email=email)
+        from sqlalchemy import func
+        stmt = select(func.count()).select_from(User).where(func.lower(User.email) == email.lower().strip())
+        result = await self.session.execute(stmt)
+        return result.scalar_one() > 0
 
     async def username_exists(self, username: str) -> bool:
-        return await self.exists(username=username)
+        return await self.exists(username=username.strip())
 
     async def update_refresh_token(
         self, user_id: UUID, refresh_token: Optional[str]

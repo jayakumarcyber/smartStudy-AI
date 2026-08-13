@@ -1,0 +1,55 @@
+{
+  "root": {
+    "label": "Photosynthesis",
+    "children": [
+      {
+        "label": "Process Overview",
+        "children": [
+          {
+            "label": "Formula",
+            "children": []
+          },
+          {
+            "label": "Equation",
+            "children": [
+              {
+                "label": "6CO2 + H2O",
+                "children": []
+              }
+            ]
+          },
+          {
+            "label": "Products",
+            "children": [
+              {
+                "label": "C6H12O6",
+                "children": []
+              },
+              {
+                "label": "6O2",
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Chlorophyll",
+        "children": [
+          {
+            "label": "Location",
+            "children": [
+              "Chloroplasts"
+            ]
+          },
+          {
+            "label": "Absorption",
+            "children": [
+              "Solar Photons"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
